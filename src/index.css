@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-[#111619] text-[#FFFFFF] font-sans antialiased;
+    background-image: radial-gradient(circle at top left, rgba(197, 155, 78, 0.18), transparent 28%),
+      linear-gradient(135deg, #111619 0%, #1A2024 100%);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-[#1A2024]/90 backdrop-blur-md border border-[#2D3439];
+  }
+
+  .glass-strong {
+    @apply bg-[#1A2024]/95 backdrop-blur-lg border border-[#2D3439];
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-[#966D2F] via-[#C59B4E] to-[#E4C06A] bg-clip-text text-transparent;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, #966D2F 0%, #C59B4E 50%, #E4C06A 100%);
+  }
+
+  .glow-effect {
+    @apply relative;
+  }
+
+  .glow-effect::before {
+    content: '';
+    @apply absolute inset-0 rounded-lg opacity-0 blur-xl transition-opacity duration-300;
+    background: linear-gradient(135deg, #966D2F 0%, #C59B4E 50%, #E4C06A 100%);
+  }
+
+  .glow-effect:hover::before {
+    @apply opacity-30;
+  }
+}
